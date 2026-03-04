@@ -21,7 +21,7 @@ if not cap.isOpened():
     exit()
 
 # Number of images to capture per sign
-dataset_size = 200
+dataset_size = 400
 
 while True:
     ret, frame = cap.read()

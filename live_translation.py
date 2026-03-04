@@ -66,6 +66,9 @@ print("[INFO] Starting Live Translation Engine. Press 'Q' to quit.")
 
 last_spoken = None
 
+prediction_buffer = []
+buffer_size = 5
+
 while True:
     data_aux = []
     x_ = []
@@ -114,7 +117,23 @@ while True:
             try:
                 # Predict translation
                 prediction = model.predict([np.asarray(data_aux)])
-                predicted_character = prediction[0]
+                probabilities = model.predict_proba([np.asarray(data_aux)])
+
+                confidence = np.max(probabilities)
+                prediction_buffer.append(prediction[0])
+
+                if len(prediction_buffer) > buffer_size:
+                    prediction_buffer.pop(0)
+
+                # Majority voting
+                if prediction_buffer.count(prediction[0]) >= 3:
+                    predicted_character = prediction[0]
+                else:
+                    predicted_character = ""
+
+                # Only accept prediction if confidence high enough
+                if confidence < 0.80:
+                    predicted_character = ""
                 
                 # Check timeframe limit for identical TTS reads
                 if predicted_character != last_spoken:

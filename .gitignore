@@ -1,0 +1,27 @@
+# Virtual Environments
+myenv/
+venv/
+.venv/
+env/
+.env/
+
+# Python caching
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Models and Data (Large binary files or training data)
+model.p
+data/
+
+# OS-specific files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE-specific settings
+.vscode/
+.idea/
+*.swp
+*.swo

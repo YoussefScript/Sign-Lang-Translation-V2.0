@@ -1,4 +1,4 @@
-# Live Sign Language Translator | نظام ترجمة لغة الإشارة المباشر
+# V2.0 Live Sign Language Translator | نظام ترجمة لغة الإشارة المباشر
 
 [English Version](#english) | [النسخة العربية](#arabic)
 
